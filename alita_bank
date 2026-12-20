@@ -1,0 +1,88 @@
+
+CREATE TABLE alita_bank (
+    BankID INT PRIMARY KEY,
+    Name VARCHAR(100),
+    Code VARCHAR(20)
+);
+DROP TABLE IF EXISTS alita_bank;
+
+CREATE TABLE alita_branch (
+    BranchID INT PRIMARY KEY,
+    Name VARCHAR(100),
+    Address VARCHAR(200),
+    BankID INT                
+);
+DROP TABLE IF EXISTS alita_branch;
+
+CREATE TABLE alita_employee (
+    EmpID INT PRIMARY KEY,
+    Name VARCHAR(100),
+    Designation VARCHAR(50),
+    BranchID INT              
+);
+DROP TABLE IF EXISTS alita_employee;
+
+CREATE TABLE alita_customer (
+    CustomerID INT PRIMARY KEY,
+    Name VARCHAR(100),
+    Address VARCHAR(200),
+    Phone VARCHAR(20)
+);
+DROP TABLE IF EXISTS alita_customer;
+
+CREATE TABLE alita_account (              
+    AccountNo VARCHAR(20) PRIMARY KEY,
+    Balance DECIMAL(15,2),
+    OpenDate DATE,
+    BranchID INT               
+);
+DROP TABLE IF EXISTS alita_account;
+
+CREATE TABLE alita_savingsaccount (
+    AccountNo VARCHAR(20) PRIMARY KEY,
+    InterestRate DECIMAL(5,2)
+);
+DROP TABLE IF EXISTS alita_savingaccount;
+
+CREATE TABLE alita_currentaccount (
+    AccountNo VARCHAR(20) PRIMARY KEY,
+    OverdraftLimit DECIMAL(15,2)
+);
+DROP TABLE IF EXISTS alita_currentaccount;
+
+
+CREATE TABLE alita_accountholder (        
+    AccountNo VARCHAR(20),
+    CustomerID INT,
+    PRIMARY KEY (AccountNo, CustomerID)
+);
+DROP TABLE IF EXISTS alita_accountholder;
+
+CREATE TABLE alita_transaction (
+    TxnID INT PRIMARY KEY,
+    Type VARCHAR(20),         
+    Amount DECIMAL(15,2),
+    TxnDate DATETIME,
+    AccountNo VARCHAR(20),    
+    TargetAccountNo VARCHAR(20)
+);
+DROP TABLE IF EXISTS alita_transaction;
+
+CREATE TABLE alita_card (
+    CardNo VARCHAR(19) PRIMARY KEY,
+    Type VARCHAR(20),
+    Expiry DATE,
+    Status VARCHAR(20),
+    AccountNo VARCHAR(20)     
+);
+DROP TABLE IF EXISTS alita_card;
+
+CREATE TABLE alita_loan (
+    LoanID INT PRIMARY KEY,
+    Amount DECIMAL(15,2),
+    InterestRate DECIMAL(5,2),
+    Term INT,
+    CustomerID INT           
+);
+DROP TABLE IF EXISTS alita_loan;
+
