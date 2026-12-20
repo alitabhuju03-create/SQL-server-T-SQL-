@@ -1,0 +1,83 @@
+
+CREATE TABLE alita_customer (
+    CustomerID INT PRIMARY KEY,
+    Name VARCHAR(100),
+    Email VARCHAR(100),
+    Phone VARCHAR(20)
+);
+DROP TABLE IF EXISTS alita_customer;
+
+CREATE TABLE alita_address (
+    AddressID INT PRIMARY KEY,
+    Street VARCHAR(150),
+    City VARCHAR(50),
+    State VARCHAR(50),
+    PostalCode VARCHAR(15),
+    Country VARCHAR(50),
+    CustomerID INT
+);
+DROP TABLE IF EXISTS alita_address;
+
+CREATE TABLE alita_category (
+    CategoryID INT PRIMARY KEY,
+    Name VARCHAR(100)
+);
+DROP TABLE IF EXISTS alita_category;
+
+CREATE TABLE alita_seller (
+    SellerID INT PRIMARY KEY,
+    Name VARCHAR(100),
+    Email VARCHAR(100),
+    Phone VARCHAR(20)
+);
+DROP TABLE IF EXISTS alita_seller;
+
+CREATE TABLE alita_product (
+    ProductID INT PRIMARY KEY,
+    Name VARCHAR(150),
+    Price DECIMAL(10,2),
+    StockQty INT,
+    CategoryID INT,
+    SellerID INT
+);
+DROP TABLE IF EXISTS alita_product;
+
+CREATE TABLE alita_order (
+    OrderID INT PRIMARY KEY,
+    OrderDate DATE,
+    Status VARCHAR(20),
+    TotalAmount DECIMAL(12,2),
+    CustomerID INT,
+    ShippingAddressID INT
+);
+DROP TABLE IF EXISTS alita_order;
+
+CREATE TABLE alita_orderitem (
+    OrderID INT,
+    ProductID INT,
+    Quantity INT,
+    UnitPrice DECIMAL(10,2),
+    PRIMARY KEY (OrderID, ProductID)
+);
+DROP TABLE IF EXISTS alita_orderitem;
+
+CREATE TABLE alita_payment (
+    PaymentID INT PRIMARY KEY,
+    Amount DECIMAL(12,2),
+    Method VARCHAR(30),
+    PaymentDate DATE,
+    Status VARCHAR(20),
+    OrderID INT
+);
+DROP TABLE IF EXISTS alita_payment;
+
+CREATE TABLE alita_review (
+    ReviewID INT PRIMARY KEY,
+    Rating INT,
+    Comment VARCHAR(500),
+    ReviewDate DATE,
+    ProductID INT,
+    CustomerID INT
+);
+DROP TABLE IF EXISTS alita_review;
+GO
