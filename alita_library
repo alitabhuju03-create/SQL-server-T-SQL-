@@ -1,1 +1,83 @@
+GO
 
+DROP TABLE IF EXISTS alita_fine;
+DROP TABLE IF EXISTS alita_reservation;
+DROP TABLE IF EXISTS alita_loan;
+DROP TABLE IF EXISTS alita_bookauthor;
+DROP TABLE IF EXISTS alita_author;
+DROP TABLE IF EXISTS alita_book;
+DROP TABLE IF EXISTS alita_publisher;
+DROP TABLE IF EXISTS alita_staff;
+DROP TABLE IF EXISTS alita_member;
+GO
+
+CREATE TABLE alita_publisher (
+    PublisherID INT PRIMARY KEY,
+    Name VARCHAR(100),
+    Address VARCHAR(200)
+);
+DROP TABLE IF EXISTS alita_publisher;
+
+CREATE TABLE alita_book (
+    ISBN VARCHAR(20) PRIMARY KEY,
+    Title VARCHAR(200),
+    Edition VARCHAR(30),
+    Price DECIMAL(10,2),
+    PublisherID INT
+);
+DROP TABLE IF EXISTS alita_book;
+
+CREATE TABLE alita_author (
+    AuthorID INT PRIMARY KEY,
+    Name VARCHAR(100)
+);
+DROP TABLE IF EXISTS alita_author;
+
+
+
+CREATE TABLE alita_member (
+    MemberID INT PRIMARY KEY,
+    Name VARCHAR(100),
+    Phone VARCHAR(20),
+    Email VARCHAR(100),
+    Address VARCHAR(200)
+);
+DROP TABLE IF EXISTS alita_member;
+
+CREATE TABLE alita_staff (
+    StaffID INT PRIMARY KEY,
+    Name VARCHAR(100),
+    Position VARCHAR(50),
+    Phone VARCHAR(20)
+);
+DROP TABLE IF EXISTS alita_staff;
+
+CREATE TABLE alita_loan (
+    LoanID INT PRIMARY KEY,
+    IssueDate DATE,
+    DueDate DATE,
+    ReturnDate DATE,
+    ISBN VARCHAR(20),
+    MemberID INT,
+    IssuedByStaffID INT,
+    ReceivedByStaffID INT
+);
+DROP TABLE IF EXISTS alita_loan;
+
+CREATE TABLE alita_reservation (
+    ReservationID INT PRIMARY KEY,
+    ReservationDate DATE,
+    Status VARCHAR(20),
+    ISBN VARCHAR(20),
+    MemberID INT
+);
+DROP TABLE IF EXISTS alita_reservation;
+
+CREATE TABLE alita_fine (
+    FineID INT PRIMARY KEY,
+    Amount DECIMAL(10,2),
+    PaidDate DATE,
+    LoanID INT
+);
+DROP TABLE IF EXISTS alita_fine;
+GO
