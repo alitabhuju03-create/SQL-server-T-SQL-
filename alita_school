@@ -1,0 +1,88 @@
+
+CREATE TABLE alita_person (       
+    PersonID INT PRIMARY KEY,
+    Name VARCHAR(100),
+    Phone VARCHAR(20),
+    Address VARCHAR(200)
+);
+DROP TABLE IF EXISTS alita_person;
+
+
+CREATE TABLE alita_teacher (
+    PersonID INT PRIMARY KEY,
+    TeacherCode VARCHAR(20),
+    Qualification VARCHAR(100)
+);
+DROP TABLE IF EXISTS alita_teacher;
+
+CREATE TABLE alita_guardian (
+    PersonID INT PRIMARY KEY,
+    Relation VARCHAR(30),
+    Occupation VARCHAR(50)
+);
+DROP TABLE IF EXISTS alita_gurdian;
+
+CREATE TABLE alita_schoolclass (
+    ClassID INT PRIMARY KEY,
+    Name VARCHAR(30),
+    ClassTeacherID INT       
+);
+DROP TABLE IF EXISTS alita_schoolclass;
+
+CREATE TABLE alita_section (
+    SectionID INT PRIMARY KEY,
+    Name VARCHAR(10),
+    ClassID INT                
+);
+DROP TABLE IF EXISTS alita_section;
+
+CREATE TABLE alita_subject (
+    SubjectID INT PRIMARY KEY,
+    Name VARCHAR(100)
+);
+DROP TABLE IF EXISTS alita_subject;
+
+CREATE TABLE alita_driver (
+    DriverID INT PRIMARY KEY,
+    Name VARCHAR(100),
+    LicenseNo VARCHAR(30),
+    Phone VARCHAR(20)
+);
+DROP TABLE IF EXISTS alita_driver;
+
+
+CREATE TABLE alita_student (
+    PersonID INT PRIMARY KEY,
+    AdmissionNo VARCHAR(20),
+    DOB DATE,
+    SectionID INT,            
+    RouteID INT                
+);
+DROP TABLE IF EXISTS alita_student;
+
+CREATE TABLE alita_attendance (
+    AttendanceID INT PRIMARY KEY,
+    AttendanceDate DATE,
+    Status VARCHAR(10),
+    StudentID INT
+);
+DROP TABLE IF EXISTS alita_attendance;
+
+CREATE TABLE alita_examresult (
+    ResultID INT PRIMARY KEY,
+    Exam VARCHAR(50),
+    Marks DECIMAL(5,2),
+    Grade VARCHAR(2),
+    StudentID INT,
+    SubjectID INT
+);
+DROP TABLE IF EXISTS alita_examresult;
+
+CREATE TABLE alita_feepayment (
+    ReceiptNo VARCHAR(20) PRIMARY KEY,
+    Amount DECIMAL(10,2),
+    PaymentDate DATE,
+    Term VARCHAR(20),
+    StudentID INT
+);
+DROP TABLE IF EXISTS alita_feepayment;
