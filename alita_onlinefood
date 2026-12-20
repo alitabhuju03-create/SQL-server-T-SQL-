@@ -1,0 +1,95 @@
+
+CREATE TABLE alita_customer (
+    CustomerID INT PRIMARY KEY,
+    Name VARCHAR(100),
+    Phone VARCHAR(20),
+    Email VARCHAR(100)
+);
+DROP TABLE IF EXISTS alita_customer;
+
+CREATE TABLE alita_address (
+    AddressID INT PRIMARY KEY,
+    Street VARCHAR(150),
+    City VARCHAR(50),
+    Zip VARCHAR(15),
+    CustomerID INT            
+);
+DROP TABLE IF EXISTS alita_address;
+
+CREATE TABLE alita_restaurant (
+    RestaurantID INT PRIMARY KEY,
+    Name VARCHAR(100),
+    Cuisine VARCHAR(50),
+    Rating DECIMAL(3,2)
+);
+DROP TABLE IF EXISTS alita_restaurant;
+
+CREATE TABLE alita_menuitem (
+    ItemID INT PRIMARY KEY,
+    Name VARCHAR(100),
+    Price DECIMAL(10,2),
+    IsAvailable BIT,
+    RestaurantID INT          
+);
+DROP TABLE IF EXISTS alita_menuitem;
+
+CREATE TABLE alita_deliveryrider (
+    RiderID INT PRIMARY KEY,
+    Name VARCHAR(100),
+    Vehicle VARCHAR(50),
+    Phone VARCHAR(20)
+);
+DROP TABLE IF EXISTS alita_deliveryrider;
+
+CREATE TABLE alita_coupon (
+    Code VARCHAR(20) PRIMARY KEY,
+    Discount DECIMAL(10,2),
+    ExpiryDate DATE
+);
+DROP TABLE IF EXISTS alita_coupon;
+
+CREATE TABLE alita_orderstatus (          
+    StatusID INT PRIMARY KEY,
+    StatusName VARCHAR(20)
+);
+DROP TABLE IF EXISTS alita_orderstatus;
+
+CREATE TABLE alita_order (
+    OrderID INT PRIMARY KEY,
+    OrderTime DATETIME,
+    TotalAmount DECIMAL(10,2),
+    CustomerID INT,          
+    RestaurantID INT,          
+    RiderID INT,             
+    StatusID INT,              
+    CouponCode VARCHAR(20),  
+    AddressID INT              
+);
+DROP TABLE IF EXISTS alita_order;
+
+CREATE TABLE alita_orderitem (
+    OrderID INT,
+    ItemID INT,
+    Quantity INT,
+    Price DECIMAL(10,2),
+    PRIMARY KEY (OrderID, ItemID)
+);
+DROP TABLE IF EXISTS alita_orderitem;
+
+CREATE TABLE alita_payment (
+    PaymentID INT PRIMARY KEY,
+    Amount DECIMAL(10,2),
+    Method VARCHAR(30),
+    Status VARCHAR(20),
+    OrderID INT              
+);
+DROP TABLE IF EXISTS alita_payment;
+
+CREATE TABLE alita_rating (
+    RatingID INT PRIMARY KEY,
+    Score INT,
+    Comment VARCHAR(300),
+    OrderID INT,              
+    CustomerID INT           
+);
+DROP TABLE IF EXISTS alita_rating;
