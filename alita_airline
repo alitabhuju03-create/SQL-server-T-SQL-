@@ -1,0 +1,96 @@
+CREATE TABLE alita_airport (
+    Code VARCHAR(5) PRIMARY KEY,
+    Name VARCHAR(100),
+    City VARCHAR(50),
+    Country VARCHAR(50)
+);
+
+DROP TABLE IF EXISTS alita_airport;
+
+CREATE TABLE alita_route (
+    RouteID INT PRIMARY KEY,
+    Distance DECIMAL(10,2),
+    OriginCode VARCHAR(5),      
+    DestinationCode VARCHAR(5)  
+);
+
+DROP TABLE IF EXISTS alita_route;
+
+CREATE TABLE alita_aircraft (
+    RegistrationNo VARCHAR(20) PRIMARY KEY,
+    Model VARCHAR(50),
+    Capacity INT
+);
+
+DROP TABLE IF EXISTS alita_aircraft;
+
+CREATE TABLE alita_seat (                  
+    SeatID INT PRIMARY KEY,
+    SeatNo VARCHAR(5),
+    Class VARCHAR(20),
+    IsAvailable BIT,
+    RegistrationNo VARCHAR(20)
+);
+
+DROP TABLE IF EXISTS alita_seat;
+
+CREATE TABLE alita_flight (
+    FlightID INT PRIMARY KEY,
+    FlightNo VARCHAR(10),
+    DepartureTime DATETIME,
+    ArrivalTime DATETIME,
+    Status VARCHAR(20),
+    RouteID INT,                
+    RegistrationNo VARCHAR(20)   
+);
+
+DROP TABLE IF EXISTS alita_flight;
+
+CREATE TABLE alita_passenger (
+    PassengerID INT PRIMARY KEY,
+    Name VARCHAR(100),
+    Passport VARCHAR(20),
+    Phone VARCHAR(20)
+);
+
+DROP TABLE IF EXISTS alita_passenger;
+
+
+CREATE TABLE alita_flightcrew (            
+    FlightID INT,
+    CrewID INT,
+    PRIMARY KEY (FlightID, CrewID)
+);
+
+DROP TABLE IF EXISTS alita_crew;
+
+CREATE TABLE alita_ticket (
+    TicketNo VARCHAR(20) PRIMARY KEY,
+    BookingDate DATE,
+    TravelClass VARCHAR(20),
+    Fare DECIMAL(10,2),
+    PassengerID INT,           
+    FlightID INT,
+    SeatID INT                  
+);
+
+DROP TABLE IF EXISTS alita_ticket;
+
+CREATE TABLE alita_baggage (
+    TagNo VARCHAR(20) PRIMARY KEY,
+    Weight DECIMAL(6,2),
+    Type VARCHAR(30),
+    TicketNo VARCHAR(20)      
+);
+
+DROP TABLE IF EXISTS alita_baggage;
+
+CREATE TABLE alita_payment (
+    PaymentID INT PRIMARY KEY,
+    Amount DECIMAL(10,2),
+    Method VARCHAR(30),
+    Status VARCHAR(20),
+    TicketNo VARCHAR(20)         
+);
+
+DROP TABLE IF EXISTS alita_payment;
