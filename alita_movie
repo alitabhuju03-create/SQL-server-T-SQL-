@@ -1,0 +1,109 @@
+CREATE TABLE alita_cinema (
+    CinemaID INT PRIMARY KEY,
+    Name VARCHAR(100),
+    HeadOffice VARCHAR(100)
+);
+DROP TABLE IF EXISTS alita_cinema;
+
+CREATE TABLE alita_theatre (
+    TheatreID INT PRIMARY KEY,
+    Name VARCHAR(100),
+    City VARCHAR(50),
+    CinemaID INT              
+);
+DROP TABLE IF EXISTS alita_theater;
+
+CREATE TABLE alita_screen (
+    ScreenID INT PRIMARY KEY,
+    ScreenNo INT,
+    Capacity INT,
+    TheatreID INT
+);
+DROP TABLE IF EXISTS alita_screen;
+
+CREATE TABLE alita_seat (
+    SeatID INT PRIMARY KEY,
+    SeatNo VARCHAR(5),
+    Type VARCHAR(20),
+    Price DECIMAL(10,2),
+    ScreenID INT
+);
+DROP TABLE IF EXISTS alita_seat;
+
+CREATE TABLE alita_movie (
+    MovieID INT PRIMARY KEY,
+    Title VARCHAR(150),
+    Genre VARCHAR(40),
+    Language VARCHAR(30),
+    Duration INT,
+    CastList VARCHAR(300)
+);
+DROP TABLE IF EXISTS alita_movie;
+
+CREATE TABLE alita_show (
+    ShowID INT PRIMARY KEY,
+    ShowDate DATE,
+    StartTime TIME,
+    TicketPrice DECIMAL(10,2),
+    ScreenID INT,           
+    MovieID INT                
+);
+DROP TABLE IF EXISTS alita_show;
+
+CREATE TABLE alita_customer (
+    CustomerID INT PRIMARY KEY,
+    Name VARCHAR(100),
+    Email VARCHAR(100),
+    Phone VARCHAR(20)
+);
+DROP TABLE IF EXISTS alita_customer;
+
+CREATE TABLE alita_offer (
+    OfferID INT PRIMARY KEY,
+    Code VARCHAR(20),
+    Discount DECIMAL(10,2),
+    ValidTill DATE
+);
+DROP TABLE IF EXISTS alita_offer;
+
+CREATE TABLE alita_booking (
+    BookingID INT PRIMARY KEY,
+    BookingDate DATETIME,
+    TotalAmount DECIMAL(10,2),
+    CustomerID INT,            
+    ShowID INT,                
+    OfferID INT               
+);
+DROP TABLE IF EXISTS alita_booking;
+
+CREATE TABLE alita_ticket (
+    TicketNo VARCHAR(20) PRIMARY KEY,
+    Price DECIMAL(10,2),
+    BookingID INT,            
+    SeatID INT
+);
+DROP TABLE IF EXISTS alita_ticket;
+
+CREATE TABLE alita_foodcombo (
+    ComboID INT PRIMARY KEY,
+    Name VARCHAR(100),
+    Price DECIMAL(10,2)
+);
+
+CREATE TABLE alita_foodorder (
+    FoodOrderID INT PRIMARY KEY,
+    Quantity INT,
+    Amount DECIMAL(10,2),
+    BookingID INT,           
+    ComboID INT
+);
+DROP TABLE IF EXISTS alita_foodorder;
+
+CREATE TABLE alita_payment (
+    PaymentID INT PRIMARY KEY,
+    Mode VARCHAR(20),         
+    Amount DECIMAL(10,2),
+    Status VARCHAR(20),
+    BookingID INT             
+);
+DROP TABLE IF EXISTS alita_payment;
