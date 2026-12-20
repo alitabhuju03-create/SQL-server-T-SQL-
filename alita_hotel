@@ -1,0 +1,86 @@
+CREATE TABLE alita_hotelchain (
+    ChainID INT PRIMARY KEY,
+    Name VARCHAR(100),
+    HeadOffice VARCHAR(100)
+);
+DROP TABLE IF EXISTS alita_hotelchain;
+
+CREATE TABLE alita_branch (
+    BranchID INT PRIMARY KEY,
+    Name VARCHAR(100),
+    Address VARCHAR(200),
+    ChainID INT            
+);
+DROP TABLE IF EXISTS alita_branch;
+
+CREATE TABLE alita_roomtype (
+    TypeID INT PRIMARY KEY,
+    Name VARCHAR(50),
+    Rate DECIMAL(10,2),
+    Capacity INT
+);
+DROP TABLE IF EXISTS alita_roomtype;
+
+CREATE TABLE alita_room (
+    RoomID INT PRIMARY KEY,
+    RoomNo VARCHAR(10),
+    Floor INT,
+    Status VARCHAR(20),
+    BranchID INT,             
+    TypeID INT               
+);
+DROP TABLE IF EXISTS alita_room;
+
+CREATE TABLE alita_employee (
+    EmpID INT PRIMARY KEY,
+    Name VARCHAR(100),
+    Designation VARCHAR(50),
+    Salary DECIMAL(10,2),
+    BranchID INT            
+);
+DROP TABLE IF EXISTS alita_employee;
+
+CREATE TABLE alita_guest (
+    GuestID INT PRIMARY KEY,
+    Name VARCHAR(100),
+    Phone VARCHAR(20),
+    IDProof VARCHAR(50)
+);
+DROP TABLE IF EXISTS alita_guest;
+
+CREATE TABLE alita_reservation (
+    ResID INT PRIMARY KEY,
+    CheckIn DATE,
+    CheckOut DATE,
+    Status VARCHAR(20),
+    GuestID INT             
+);
+DROP TABLE IF EXISTS alita_reservation ;
+
+
+CREATE TABLE alita_service (
+    ServiceID INT PRIMARY KEY,
+    Name VARCHAR(60),         
+    Price DECIMAL(10,2)
+);
+DROP TABLE IF EXISTS alita_services:
+
+
+
+
+CREATE TABLE alita_invoice (
+    InvoiceID INT PRIMARY KEY,
+    InvoiceDate DATE,
+    TotalAmount DECIMAL(12,2),
+    ResID INT                 
+);
+DROP TABLE IF EXISTS alita_invoice;
+
+CREATE TABLE alita_payment (
+    PaymentID INT PRIMARY KEY,
+    Amount DECIMAL(12,2),
+    Method VARCHAR(30),
+    PaymentDate DATE,
+    InvoiceID INT             
+);
+DROP TABLE IF EXISTS alita_payment;
